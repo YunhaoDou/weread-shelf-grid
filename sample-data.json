@@ -1,0 +1,322 @@
+[
+  {
+    "title": "百年孤独",
+    "author": "黄仁宇",
+    "category": "哲学",
+    "total_pages": 411,
+    "progress": 0.664,
+    "reading_time": 644
+  },
+  {
+    "title": "活着",
+    "author": "王小波",
+    "category": "商业",
+    "total_pages": 228,
+    "progress": 0.977,
+    "reading_time": 649
+  },
+  {
+    "title": "汉字书法之美",
+    "author": "余华",
+    "category": "艺术",
+    "total_pages": 411,
+    "progress": 0,
+    "reading_time": 541
+  },
+  {
+    "title": "浪潮之巅",
+    "author": "蒋勋",
+    "category": "文学小说",
+    "total_pages": 198,
+    "progress": 0.509,
+    "reading_time": 451
+  },
+  {
+    "title": "失控",
+    "author": "三毛",
+    "category": "科技",
+    "total_pages": 445,
+    "progress": 0,
+    "reading_time": 670
+  },
+  {
+    "title": "象棋的故事",
+    "author": "芒格",
+    "category": "艺术",
+    "total_pages": 462,
+    "progress": 0.398,
+    "reading_time": 235
+  },
+  {
+    "title": "悉达多",
+    "author": "钱穆",
+    "category": "心理",
+    "total_pages": 195,
+    "progress": 0.97,
+    "reading_time": 395
+  },
+  {
+    "title": "棋王",
+    "author": "蒋勋",
+    "category": "文学小说",
+    "total_pages": 530,
+    "progress": 0.494,
+    "reading_time": 725
+  },
+  {
+    "title": "穷查理宝典",
+    "author": "理查德·费曼",
+    "category": "艺术",
+    "total_pages": 217,
+    "progress": 0.248,
+    "reading_time": 318
+  },
+  {
+    "title": "彼得·林奇的成功投资",
+    "author": "霍华德·马克斯",
+    "category": "文学小说",
+    "total_pages": 389,
+    "progress": 0,
+    "reading_time": 61
+  },
+  {
+    "title": "投资最重要的事",
+    "author": "黄仁宇",
+    "category": "哲学",
+    "total_pages": 270,
+    "progress": 0.975,
+    "reading_time": 787
+  },
+  {
+    "title": "活法",
+    "author": "凯文·凯利",
+    "category": "艺术",
+    "total_pages": 509,
+    "progress": 0,
+    "reading_time": 885
+  },
+  {
+    "title": "别逗了 费曼先生",
+    "author": "三毛",
+    "category": "心理",
+    "total_pages": 190,
+    "progress": 0.577,
+    "reading_time": 102
+  },
+  {
+    "title": "史记",
+    "author": "余华",
+    "category": "商业",
+    "total_pages": 289,
+    "progress": 0.981,
+    "reading_time": 395
+  },
+  {
+    "title": "万历十五年",
+    "author": "蒋勋",
+    "category": "人文社科",
+    "total_pages": 226,
+    "progress": 0.123,
+    "reading_time": 637
+  },
+  {
+    "title": "陈寅恪文集",
+    "author": "黄仁宇",
+    "category": "商业",
+    "total_pages": 480,
+    "progress": 0.219,
+    "reading_time": 157
+  },
+  {
+    "title": "国史大纲",
+    "author": "彼得·林奇",
+    "category": "科技",
+    "total_pages": 598,
+    "progress": 0.726,
+    "reading_time": 567
+  },
+  {
+    "title": "陆犯焉识",
+    "author": "黑塞",
+    "category": "艺术",
+    "total_pages": 427,
+    "progress": 0,
+    "reading_time": 261
+  },
+  {
+    "title": "三体",
+    "author": "阿城",
+    "category": "艺术",
+    "total_pages": 311,
+    "progress": 0.807,
+    "reading_time": 737
+  },
+  {
+    "title": "黑天鹅",
+    "author": "蒋勋",
+    "category": "商业",
+    "total_pages": 296,
+    "progress": 0,
+    "reading_time": 217
+  },
+  {
+    "title": "原则",
+    "author": "黑塞",
+    "category": "文学小说",
+    "total_pages": 215,
+    "progress": 0.144,
+    "reading_time": 377
+  },
+  {
+    "title": "刻意练习",
+    "author": "钱穆",
+    "category": "商业",
+    "total_pages": 227,
+    "progress": 0.801,
+    "reading_time": 707
+  },
+  {
+    "title": "一个广告人的自白",
+    "author": "钱穆",
+    "category": "商业",
+    "total_pages": 482,
+    "progress": 0.408,
+    "reading_time": 34
+  },
+  {
+    "title": "哲学的故事",
+    "author": "加西亚·马尔克斯",
+    "category": "人文社科",
+    "total_pages": 426,
+    "progress": 0,
+    "reading_time": 463
+  },
+  {
+    "title": "西方哲学史",
+    "author": "严歌苓",
+    "category": "历史",
+    "total_pages": 557,
+    "progress": 0,
+    "reading_time": 349
+  },
+  {
+    "title": "禅与摩托车维修艺术",
+    "author": "稻盛和夫",
+    "category": "人文社科",
+    "total_pages": 530,
+    "progress": 0.993,
+    "reading_time": 30
+  },
+  {
+    "title": "人类简史",
+    "author": "陈寅恪",
+    "category": "文学小说",
+    "total_pages": 499,
+    "progress": 0,
+    "reading_time": 92
+  },
+  {
+    "title": "未来简史",
+    "author": "李娟",
+    "category": "人文社科",
+    "total_pages": 311,
+    "progress": 0.728,
+    "reading_time": 594
+  },
+  {
+    "title": "今日简史",
+    "author": "黄仁宇",
+    "category": "哲学",
+    "total_pages": 416,
+    "progress": 0,
+    "reading_time": 615
+  },
+  {
+    "title": "枪炮、病菌与钢铁",
+    "author": "蒋勋",
+    "category": "哲学",
+    "total_pages": 191,
+    "progress": 0.714,
+    "reading_time": 497
+  },
+  {
+    "title": "枪炮玫瑰",
+    "author": "芒格",
+    "category": "文学小说",
+    "total_pages": 368,
+    "progress": 0.155,
+    "reading_time": 350
+  },
+  {
+    "title": "撒哈拉的故事",
+    "author": "梁文道",
+    "category": "哲学",
+    "total_pages": 435,
+    "progress": 0.362,
+    "reading_time": 441
+  },
+  {
+    "title": "我们仨",
+    "author": "黑塞",
+    "category": "科技",
+    "total_pages": 376,
+    "progress": 0,
+    "reading_time": 359
+  },
+  {
+    "title": "围城",
+    "author": "余华",
+    "category": "人文社科",
+    "total_pages": 321,
+    "progress": 0.974,
+    "reading_time": 850
+  },
+  {
+    "title": "边城",
+    "author": "司马迁",
+    "category": "艺术",
+    "total_pages": 500,
+    "progress": 0.986,
+    "reading_time": 639
+  },
+  {
+    "title": "骆驼祥子",
+    "author": "黄仁宇",
+    "category": "历史",
+    "total_pages": 218,
+    "progress": 0.525,
+    "reading_time": 287
+  },
+  {
+    "title": "茶花女",
+    "author": "三毛",
+    "category": "历史",
+    "total_pages": 338,
+    "progress": 0.277,
+    "reading_time": 194
+  },
+  {
+    "title": "局外人",
+    "author": "加西亚·马尔克斯",
+    "category": "心理",
+    "total_pages": 301,
+    "progress": 0,
+    "reading_time": 111
+  },
+  {
+    "title": "鼠疫",
+    "author": "李娟",
+    "category": "历史",
+    "total_pages": 219,
+    "progress": 0.29,
+    "reading_time": 11
+  },
+  {
+    "title": "西西弗的神话",
+    "author": "陈寅恪",
+    "category": "文学小说",
+    "total_pages": 271,
+    "progress": 0.977,
+    "reading_time": 512
+  }
+]

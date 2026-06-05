@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WeRead Shelf Grid</title>
+<style>
+  :root { --green: #239a3b; --bg: #fafbfc; --card: #fff; --text: #2c3e50; --muted: #7f8c8d; --border: #e8eaed; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; max-width: 1280px; margin: 0 auto; padding: 32px 24px; color: var(--text); background: var(--bg); }
+  h1 { font-weight: 500; margin: 0 0 6px; }
+  .subtitle { color: var(--muted); margin: 0 0 24px; font-size: 14px; }
+  .controls { display: flex; gap: 14px; align-items: center; margin: 16px 0 24px; flex-wrap: wrap; }
+  .controls label { font-size: 13px; color: var(--muted); }
+  .controls select, .controls input[type=file] { padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; background: var(--card); }
+  #status { color: var(--muted); font-size: 12px; margin-left: auto; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+  .stat { background: var(--card); padding: 14px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+  .stat-value { font-size: 22px; font-weight: 600; color: var(--green); line-height: 1.1; }
+  .stat-label { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .shelf { column-count: 4; column-gap: 16px; }
+  .book { break-inside: avoid; margin-bottom: 16px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; transition: transform 0.15s, box-shadow 0.15s; }
+  .book:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.06); }
+  .cover { width: 100%; aspect-ratio: 2 / 2.8; position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; color: #fff; }
+  .cover-title { font-size: 16px; font-weight: 600; line-height: 1.35; word-break: break-all; }
+  .cover-author { font-size: 11px; opacity: 0.85; margin-top: 8px; }
+  .progress-ring { position: absolute; top: 10px; right: 10px; }
+  .body { padding: 12px 14px 14px; }
+  .meta { display: flex; justify-content: space-between; align-items: center; }
+  .category { font-size: 11px; color: var(--muted); background: #f1f3f5; padding: 2px 8px; border-radius: 10px; }
+  .progress-pct { font-size: 12px; color: var(--green); font-weight: 600; }
+  footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; text-align: center; }
+  footer a { color: var(--green); text-decoration: none; }
+  @media (max-width: 1024px) { .shelf { column-count: 3; } }
+  @media (max-width: 720px) { .shelf { column-count: 2; } .stats { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .shelf { column-count: 1; } }
+</style>
+</head>
+<body>
+
+<h1>WeRead Shelf Grid</h1>
+<p class="subtitle">书架封面瀑布流。封面按书名 hash 自动生成,进度环显示阅读进度。</p>
+
+<div class="controls">
+  <label>分类
+    <select id="filterCategory"><option value="">全部</option></select>
+  </label>
+  <label>状态
+    <select id="filterStatus">
+      <option value="">全部</option>
+      <option value="not-started">未开始 (&lt;5%)</option>
+      <option value="reading">在读 (5-95%)</option>
+      <option value="finished">已读完 (&gt;95%)</option>
+    </select>
+  </label>
+  <label>排序
+    <select id="sortBy">
+      <option value="progress">阅读进度</option>
+      <option value="reading_time">阅读时间</option>
+      <option value="title">书名</option>
+    </select>
+  </label>
+  <label>导入数据 <input type="file" id="dataFile" accept=".json"></label>
+  <span id="status"></span>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-value" id="totalBooks">0</div><div class="stat-label">藏书</div></div>
+  <div class="stat"><div class="stat-value" id="finishedBooks">0</div><div class="stat-label">已读完</div></div>
+  <div class="stat"><div class="stat-value" id="readingBooks">0</div><div class="stat-label">在读</div></div>
+  <div class="stat"><div class="stat-value" id="avgProgress">0%</div><div class="stat-label">平均进度</div></div>
+</div>
+
+<div class="shelf" id="shelf"></div>
+
+<footer>
+  Built on official WeRead Agent Skill ·
+  <a href="https://github.com/YunhaoDou/weread-shelf-grid">GitHub</a>
+</footer>
+
+<script>
+const PALETTE = [
+  ['#667eea', '#764ba2'], ['#f093fb', '#f5576c'],
+  ['#4facfe', '#00f2fe'], ['#43e97b', '#38f9d7'],
+  ['#fa709a', '#fee140'], ['#30cfd0', '#330867'],
+  ['#fc6076', '#ff9a44'], ['#ff5858', '#f857a6'],
+  ['#6a82fb', '#fc5c7d'], ['#3a1c71', '#d76d77'],
+];
+
+function hashIdx(s) {
+  let h = 0;
+  for (const c of s) h = ((h * 31) + c.charCodeAt(0)) >>> 0;
+  return h % PALETTE.length;
+}
+
+function progressRing(pct) {
+  const r = 17;
+  const c = 2 * Math.PI * r;
+  const offset = c * (1 - pct);
+  return `<svg class="progress-ring" width="44" height="44">
+    <circle cx="22" cy="22" r="${r}" stroke="rgba(255,255,255,0.3)" stroke-width="3" fill="none"/>
+    <circle cx="22" cy="22" r="${r}" stroke="#fff" stroke-width="3" fill="none"
+            stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}"
+            transform="rotate(-90 22 22)" stroke-linecap="round"/>
+    <text x="22" y="26" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">${Math.round(pct*100)}%</text>
+  </svg>`;
+}
+
+function bookCard(b) {
+  const [c1, c2] = PALETTE[hashIdx(b.title)];
+  const pct = b.progress || 0;
+  return `
+    <div class="book">
+      <div class="cover" style="background: linear-gradient(135deg, ${c1}, ${c2});">
+        ${progressRing(pct)}
+        <div></div>
+        <div>
+          <div class="cover-title">${b.title}</div>
+          <div class="cover-author">${b.author}</div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="meta">
+          <span class="category">${b.category}</span>
+          <span class="progress-pct">${Math.round(pct*100)}%</span>
+        </div>
+      </div>
+    </div>`;
+}
+
+let allBooks = [];
+
+function applyFilters() {
+  const cat = document.getElementById('filterCategory').value;
+  const status = document.getElementById('filterStatus').value;
+  const sortBy = document.getElementById('sortBy').value;
+
+  let filtered = allBooks.slice();
+  if (cat) filtered = filtered.filter(b => b.category === cat);
+  if (status === 'not-started') filtered = filtered.filter(b => (b.progress || 0) < 0.05);
+  else if (status === 'reading') filtered = filtered.filter(b => (b.progress || 0) >= 0.05 && (b.progress || 0) <= 0.95);
+  else if (status === 'finished') filtered = filtered.filter(b => (b.progress || 0) > 0.95);
+
+  filtered.sort((a, b) => {
+    if (sortBy === 'progress') return (b.progress || 0) - (a.progress || 0);
+    if (sortBy === 'reading_time') return (b.reading_time || 0) - (a.reading_time || 0);
+    return a.title.localeCompare(b.title, 'zh');
+  });
+
+  document.getElementById('shelf').innerHTML = filtered.map(bookCard).join('');
+}
+
+function render(books) {
+  allBooks = books;
+
+  const cats = [...new Set(books.map(b => b.category))].sort();
+  const sel = document.getElementById('filterCategory');
+  sel.innerHTML = '<option value="">全部</option>' + cats.map(c => `<option value="${c}">${c}</option>`).join('');
+
+  document.getElementById('totalBooks').textContent = books.length;
+  document.getElementById('finishedBooks').textContent = books.filter(b => (b.progress || 0) > 0.95).length;
+  document.getElementById('readingBooks').textContent = books.filter(b => (b.progress || 0) >= 0.05 && (b.progress || 0) <= 0.95).length;
+  const avg = books.length ? books.reduce((s, b) => s + (b.progress || 0), 0) / books.length : 0;
+  document.getElementById('avgProgress').textContent = Math.round(avg * 100) + '%';
+
+  applyFilters();
+}
+
+['filterCategory', 'filterStatus', 'sortBy'].forEach(id => {
+  document.getElementById(id).addEventListener('change', applyFilters);
+});
+
+document.getElementById('dataFile').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      render(JSON.parse(ev.target.result));
+      document.getElementById('status').textContent = file.name + ' 已加载';
+    } catch (err) {
+      document.getElementById('status').textContent = 'JSON 解析失败: ' + err.message;
+    }
+  };
+  reader.readAsText(file);
+});
+
+(async () => {
+  try {
+    const r = await fetch('sample-data.json');
+    if (!r.ok) throw new Error('fetch failed');
+    render(await r.json());
+    document.getElementById('status').textContent = 'sample-data.json 已加载';
+  } catch (e) {
+    document.getElementById('status').textContent = '未找到 sample-data.json,请导入数据';
+  }
+})();
+</script>
+
+</body>
+</html>
